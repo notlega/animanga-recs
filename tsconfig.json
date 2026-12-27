@@ -12,13 +12,13 @@
     "noEmit": true,
     "types": ["node"],
     "paths": {
-      "@crawl/*": ["./crawl/*"],
-      "@db/*": ["./db/*"],
-      "@library/*": ["./library/*"],
-      "@libs/*": ["./libs/*"],
-      "@recs/*": ["./recs/*"],
-      "@scripts/*": ["./scripts/*"],
-      "@server/*": ["./server/*"]
+      "@/crawl/*": ["./crawl/*"],
+      "@/db/*": ["./db/*"],
+      "@/library/*": ["./library/*"],
+      "@/libs/*": ["./libs/*"],
+      "@/recs/*": ["./recs/*"],
+      "@/scripts/*": ["./scripts/*"],
+      "@/server/*": ["./server/*"]
     }
   },
   "include": ["**/*"],

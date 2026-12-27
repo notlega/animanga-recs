@@ -1,6 +1,7 @@
-import { normaliseSeries } from "@crawl/providers/mangabaka/normalise";
-import type { SeriesBundle } from "@crawl/providers/mangabaka/types";
 import { describe, expect, it } from "vitest";
+
+import { normaliseSeries } from "@/crawl/providers/mangabaka/normalise";
+import type { SeriesBundle } from "@/crawl/providers/mangabaka/types";
 
 const dice: SeriesBundle = {
   series: {

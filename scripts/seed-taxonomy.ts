@@ -1,8 +1,9 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { TaxonomyProvider } from "@libs/taxonomy";
-import { TAXONOMY_PROVIDERS } from "@libs/taxonomy";
-import { normaliseText } from "@libs/text";
+
+import type { TaxonomyProvider } from "@/libs/taxonomy";
+import { TAXONOMY_PROVIDERS } from "@/libs/taxonomy";
+import { normaliseText } from "@/libs/text";
 
 const helpMessage = `
 USAGE: seed:taxonomy [--help]

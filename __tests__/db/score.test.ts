@@ -1,11 +1,12 @@
+import { describe, expect, it } from "vitest";
+
 import {
   type FeatureBlocks,
   jaccard,
   scoreBreakdown,
   setOverlap,
   tagOverlap,
-} from "@recs/score";
-import { describe, expect, it } from "vitest";
+} from "@/recs/score";
 
 const blocks = (partial: Partial<FeatureBlocks>): FeatureBlocks => ({
   genres: new Set(),

@@ -1,12 +1,14 @@
 import { parentPort, workerData } from "node:worker_threads";
-import { openDb } from "@db/connection";
-import type { Database } from "@db/types";
-import { embedTexts, recycleEmbedder, tokenCounts } from "@recs/embed-model";
-import { buildEmbedText, type EmbedWork } from "@recs/embed-text";
-import { quantizeVector } from "@recs/embeddings";
-import { loadFeatureMaps } from "@recs/features";
-import type { FeatureBlocks } from "@recs/score";
+
 import type { Kysely } from "kysely";
+
+import { openDb } from "@/db/connection";
+import type { Database } from "@/db/types";
+import { embedTexts, recycleEmbedder, tokenCounts } from "@/recs/embed-model";
+import { buildEmbedText, type EmbedWork } from "@/recs/embed-text";
+import { quantizeVector } from "@/recs/embeddings";
+import { loadFeatureMaps } from "@/recs/features";
+import type { FeatureBlocks } from "@/recs/score";
 
 /** tokens per onnx batch, real counts, the peak arena cost lands near 3gb per session */
 const BATCH_TOKENS = 16384;

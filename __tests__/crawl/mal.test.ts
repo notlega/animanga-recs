@@ -1,7 +1,8 @@
-import { createMalAdapter } from "@crawl/providers/mal/adapter";
-import { MAL_ID_ENDS, malPartitions } from "@crawl/providers/mal/partitions";
-import type { FetchLike } from "@crawl/types";
 import { describe, expect, it } from "vitest";
+
+import { createMalAdapter } from "@/crawl/providers/mal/adapter";
+import { MAL_ID_ENDS, malPartitions } from "@/crawl/providers/mal/partitions";
+import type { FetchLike } from "@/crawl/types";
 
 const edgePayload = {
   malId: 1,

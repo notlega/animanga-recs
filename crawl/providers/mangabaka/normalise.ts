@@ -1,4 +1,5 @@
-import type { NormalisedEntry } from "../../types";
+import type { NormalisedEntry } from "@/crawl/types";
+
 import type { SeriesBundle } from "./types";
 
 /** dump publication statuses, anilist canonical casing */

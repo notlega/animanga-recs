@@ -1,4 +1,4 @@
-import type { LibraryStatus } from "@db/types";
+import type { LibraryStatus } from "@/db/types";
 
 /**
  * mal status labels mapped to canonical library statuses

@@ -1,5 +1,5 @@
-import type { LibraryStatus } from "@db/types";
-import type { MediaType } from "@libs/consts";
+import type { LibraryStatus } from "@/db/types";
+import type { MediaType } from "@/libs/consts";
 
 /**
  * one parsed library import entry, provider agnostic

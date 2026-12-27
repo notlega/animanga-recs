@@ -1,5 +1,6 @@
-import { getRecs, RECS_CACHE_LIMIT, setRecs } from "@server/context";
 import { describe, expect, it } from "vitest";
+
+import { getRecs, RECS_CACHE_LIMIT, setRecs } from "@/server/context";
 
 describe("recs lru cache", () => {
   it("evicts the oldest entry past the limit", () => {

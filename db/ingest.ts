@@ -1,5 +1,6 @@
-import type { Taxonomy } from "@libs/taxonomy";
 import { type Insertable, type Kysely, sql } from "kysely";
+
+import type { Taxonomy } from "@/libs/taxonomy";
 
 import type { NormalisedEntry } from "../crawl/types";
 import type { Database, MediaTable } from "./types";

@@ -1,7 +1,7 @@
-import { openDb } from "@db/connection";
-import { unify } from "@db/unify";
-import { fail, runCli } from "@libs/cli";
-import { loadConfig } from "@libs/config";
+import { openDb } from "@/db/connection";
+import { unify } from "@/db/unify";
+import { fail, runCli } from "@/libs/cli";
+import { loadConfig } from "@/libs/config";
 
 const helpMessage = `
 USAGE: unify [--apply] [--prune] [--help]

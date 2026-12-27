@@ -1,7 +1,8 @@
 import { execSync } from "node:child_process";
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { ConfigSchema } from "@libs/config";
+
+import { ConfigSchema } from "@/libs/config";
 
 const helpMessage = `
 USAGE: generate-config-schema [--help]

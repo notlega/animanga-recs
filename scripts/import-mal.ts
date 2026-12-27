@@ -1,10 +1,11 @@
 import { readFile } from "node:fs/promises";
-import { openDb } from "@db/connection";
-import { importEntries } from "@library/ingest";
-import { getImportProvider } from "@library/providers";
-import { fail, runCli } from "@libs/cli";
-import { loadConfig } from "@libs/config";
-import { MEDIA_TYPES } from "@libs/consts";
+
+import { openDb } from "@/db/connection";
+import { importEntries } from "@/library/ingest";
+import { getImportProvider } from "@/library/providers";
+import { fail, runCli } from "@/libs/cli";
+import { loadConfig } from "@/libs/config";
+import { MEDIA_TYPES } from "@/libs/consts";
 
 const helpMessage = `
 USAGE: import:mal [file.xml] [--help]

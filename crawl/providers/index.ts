@@ -1,5 +1,6 @@
-import { createRateLimitedFetch } from "../libs/http";
-import type { MediaType, PageAdapter } from "../types";
+import { createRateLimitedFetch } from "@/crawl/libs/http";
+import type { MediaType, PageAdapter } from "@/crawl/types";
+
 import { createAniListAdapter } from "./anilist/adapter";
 import { createMalAdapter } from "./mal/adapter";
 

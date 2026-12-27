@@ -1,6 +1,8 @@
-import type { Database, LibraryStatus } from "@db/types";
-import { dequantizeVector, EMBED_DIMS } from "@recs/embeddings";
-import { loadRows, type RecResult, removeFromPool } from "@recs/engine";
+import { type Kysely, sql } from "kysely";
+
+import type { Database, LibraryStatus } from "@/db/types";
+import { dequantizeVector, EMBED_DIMS } from "@/recs/embeddings";
+import { loadRows, type RecResult, removeFromPool } from "@/recs/engine";
 import {
   dropPool,
   filterPool,
@@ -8,14 +10,13 @@ import {
   type PoolFilters,
   removeAdult,
   scorePool,
-} from "@recs/features";
+} from "@/recs/features";
 import {
   aggregateBreakdown,
   type FeatureBlocks,
   scoreBreakdown,
   type Weights,
-} from "@recs/score";
-import { type Kysely, sql } from "kysely";
+} from "@/recs/score";
 
 /** taste weight per library status, dropped contributes nothing at all */
 export const STATUS_WEIGHTS: Record<LibraryStatus, number> = {

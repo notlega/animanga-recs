@@ -1,9 +1,10 @@
 import { mkdir, rename, stat } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { archiveOutput } from "@crawl/libs/archive";
-import { appendEntries } from "@crawl/libs/jsonl";
-import { ensureDump } from "@crawl/providers/mangabaka/dump";
-import { normaliseSeries } from "@crawl/providers/mangabaka/normalise";
+
+import { archiveOutput } from "@/crawl/libs/archive";
+import { appendEntries } from "@/crawl/libs/jsonl";
+import { ensureDump } from "@/crawl/providers/mangabaka/dump";
+import { normaliseSeries } from "@/crawl/providers/mangabaka/normalise";
 import type {
   MangaBakaSeries,
   MangaBakaSource,
@@ -11,9 +12,9 @@ import type {
   MangaBakaTag,
   MangaBakaTitle,
   SeriesBundle,
-} from "@crawl/providers/mangabaka/types";
-import { runCli } from "@libs/cli";
-import { loadConfig } from "@libs/config";
+} from "@/crawl/providers/mangabaka/types";
+import { runCli } from "@/libs/cli";
+import { loadConfig } from "@/libs/config";
 
 /** series converted per append batch, jsonl page batches sit near this */
 const BATCH = 1000;

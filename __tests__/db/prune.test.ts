@@ -1,11 +1,13 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { pruneUnseen } from "@db/build-db";
-import { openDb } from "@db/connection";
-import type { Database } from "@db/types";
+
 import { type Kysely, sql } from "kysely";
 import { afterAll, expect, it } from "vitest";
+
+import { pruneUnseen } from "@/db/build-db";
+import { openDb } from "@/db/connection";
+import type { Database } from "@/db/types";
 
 const dir = mkdtempSync(join(tmpdir(), "prune-"));
 

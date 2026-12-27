@@ -1,4 +1,4 @@
-import type { LibraryImportProvider } from "@library/types";
+import type { LibraryImportProvider } from "@/library/types";
 
 import { malProvider } from "./mal/parse";
 

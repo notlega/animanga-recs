@@ -1,7 +1,8 @@
 import { readFile, writeFile } from "node:fs/promises";
-import { openDb } from "@db/connection";
-import { runCli } from "@libs/cli";
-import { loadConfig } from "@libs/config";
+
+import { openDb } from "@/db/connection";
+import { runCli } from "@/libs/cli";
+import { loadConfig } from "@/libs/config";
 
 const helpMessage = `
 USAGE: curate:taxonomy [--help]

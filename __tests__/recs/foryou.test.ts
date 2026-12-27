@@ -1,10 +1,12 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { openDb } from "@db/connection";
-import { quantizeVector } from "@recs/embeddings";
-import { loadTasteVector, memberWeight, rankForYou } from "@recs/foryou";
+
 import { afterAll, expect, it } from "vitest";
+
+import { openDb } from "@/db/connection";
+import { quantizeVector } from "@/recs/embeddings";
+import { loadTasteVector, memberWeight, rankForYou } from "@/recs/foryou";
 
 const dir = mkdtempSync(join(tmpdir(), "foryou-"));
 

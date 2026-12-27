@@ -1,6 +1,7 @@
 import { existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
-import { fail, runCli } from "@libs/cli";
+
+import { fail, runCli } from "@/libs/cli";
 
 const DIST_DIR = join(process.cwd(), "dist");
 

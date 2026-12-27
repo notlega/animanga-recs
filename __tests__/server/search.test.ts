@@ -1,8 +1,9 @@
-import { openDb } from "@db/connection";
-import type { Database } from "@db/types";
-import { loadSearchIndex } from "@server/search";
 import type { Kysely } from "kysely";
 import { beforeEach, describe, expect, it } from "vitest";
+
+import { openDb } from "@/db/connection";
+import type { Database } from "@/db/types";
+import { loadSearchIndex } from "@/server/search";
 
 describe("search index", () => {
   let db: Kysely<Database>;

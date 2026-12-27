@@ -1,4 +1,4 @@
-import type { MediaType, PartitionSpec } from "../../types";
+import type { MediaType, PartitionSpec } from "@/crawl/types";
 
 const ANIME_FORMATS = [
   "TV",

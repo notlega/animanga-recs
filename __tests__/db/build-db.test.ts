@@ -1,11 +1,12 @@
+import { describe, expect, it } from "vitest";
+
 import {
   parseStripValues,
   resolveStripValues,
   selectSources,
-} from "@db/build-db";
-import { CliError } from "@libs/cli";
-import { MEDIA_TYPES, PROVIDERS } from "@libs/consts";
-import { describe, expect, it } from "vitest";
+} from "@/db/build-db";
+import { CliError } from "@/libs/cli";
+import { MEDIA_TYPES, PROVIDERS } from "@/libs/consts";
 
 describe("selectSources", () => {
   it("keeps every partition when no strip flags are set", () => {

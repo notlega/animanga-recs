@@ -1,9 +1,11 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { openDb } from "@db/connection";
-import { cosine, dequantizeVector, quantizeVector } from "@recs/embeddings";
+
 import { afterAll, expect, it } from "vitest";
+
+import { openDb } from "@/db/connection";
+import { cosine, dequantizeVector, quantizeVector } from "@/recs/embeddings";
 
 const dir = mkdtempSync(join(tmpdir(), "embeddings-"));
 

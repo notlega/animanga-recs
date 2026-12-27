@@ -5,17 +5,17 @@
     "jsx": "react-jsx",
     "types": ["vite/client"],
     "paths": {
-      "@crawl/*": ["./crawl/*"],
-      "@db/*": ["./db/*"],
-      "@library/*": ["./library/*"],
-      "@libs/*": ["./libs/*"],
-      "@recs/*": ["./recs/*"],
-      "@scripts/*": ["./scripts/*"],
-      "@server/*": ["./server/*"],
-      "@components/*": ["./src/components/*"],
-      "@lib/*": ["./src/lib/*"],
-      "@routes/*": ["./src/routes/*"],
-      "@styles/*": ["./src/styles/*"]
+      "@/crawl/*": ["./crawl/*"],
+      "@/db/*": ["./db/*"],
+      "@/library/*": ["./library/*"],
+      "@/libs/*": ["./libs/*"],
+      "@/recs/*": ["./recs/*"],
+      "@/scripts/*": ["./scripts/*"],
+      "@/server/*": ["./server/*"],
+      "@/components/*": ["./src/components/*"],
+      "@/lib/*": ["./src/lib/*"],
+      "@/routes/*": ["./src/routes/*"],
+      "@/styles/*": ["./src/styles/*"]
     }
   },
   "include": ["src"],

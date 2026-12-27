@@ -1,9 +1,10 @@
 import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { RPCHandler } from "@orpc/server/fetch";
-import { getContext } from "@server/context";
-import { appRouter } from "@server/routers";
 import { Hono } from "hono";
+
+import { getContext } from "@/server/context";
+import { appRouter } from "@/server/routers";
 
 const handler = new RPCHandler(appRouter);
 

@@ -10,16 +10,18 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { promisify } from "node:util";
 import { gunzip } from "node:zlib";
-import { writeCheckpoint } from "@crawl/libs/checkpoint";
-import { crawl } from "@crawl/libs/crawl";
+
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+
+import { writeCheckpoint } from "@/crawl/libs/checkpoint";
+import { crawl } from "@/crawl/libs/crawl";
 import type {
   CrawlPair,
   NormalisedEntry,
   PageAdapter,
   PageResult,
   PartitionSpec,
-} from "@crawl/types";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+} from "@/crawl/types";
 
 const gunzipAsync = promisify(gunzip);
 

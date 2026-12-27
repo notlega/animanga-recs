@@ -1,15 +1,17 @@
 import { parseArgs } from "node:util";
-import { crawl } from "@crawl/libs/crawl";
-import { createAdapter } from "@crawl/providers";
-import { CliError, fail, runCli } from "@libs/cli";
-import { type Config, loadConfig } from "@libs/config";
+
+import { ZodError } from "zod";
+
+import { crawl } from "@/crawl/libs/crawl";
+import { createAdapter } from "@/crawl/providers";
+import { CliError, fail, runCli } from "@/libs/cli";
+import { type Config, loadConfig } from "@/libs/config";
 import {
   CRAWLABLE_PROVIDERS,
   type CrawlableProviderId,
   MEDIA_TYPES,
   type MediaType,
-} from "@libs/consts";
-import { ZodError } from "zod";
+} from "@/libs/consts";
 
 const helpMessage = `
 USAGE: crawl [provider ...] [--option]

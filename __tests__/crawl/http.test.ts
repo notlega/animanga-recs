@@ -1,5 +1,6 @@
-import { createRateLimitedFetch, ensureOk } from "@crawl/libs/http";
 import { describe, expect, it, vi } from "vitest";
+
+import { createRateLimitedFetch, ensureOk } from "@/crawl/libs/http";
 
 function makeHarness() {
   const clock = { value: 0 };

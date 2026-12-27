@@ -1,20 +1,21 @@
-import type { NormalisedEntry } from "@crawl/types";
-import { openDb } from "@db/connection";
+import type { Kysely } from "kysely";
+import { beforeEach, describe, expect, it } from "vitest";
+
+import type { NormalisedEntry } from "@/crawl/types";
+import { openDb } from "@/db/connection";
 import {
   type IngestContext,
   type IngestStats,
   ingestEntry,
   planEntry,
   writeFeatureRows,
-} from "@db/ingest";
-import type { Database } from "@db/types";
+} from "@/db/ingest";
+import type { Database } from "@/db/types";
 import {
   buildTaxonomy,
   type TaxonomyFile,
   TaxonomyFileSchema,
-} from "@libs/taxonomy";
-import type { Kysely } from "kysely";
-import { beforeEach, describe, expect, it } from "vitest";
+} from "@/libs/taxonomy";
 
 const taxonomyFile: TaxonomyFile = {
   version: 1,

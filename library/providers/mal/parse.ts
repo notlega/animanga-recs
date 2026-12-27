@@ -1,6 +1,10 @@
-import type { LibraryImportEntry, LibraryImportProvider } from "@library/types";
-import type { MediaType } from "@libs/consts";
 import { XMLParser } from "fast-xml-parser";
+
+import type {
+  LibraryImportEntry,
+  LibraryImportProvider,
+} from "@/library/types";
+import type { MediaType } from "@/libs/consts";
 
 import {
   normaliseDate,

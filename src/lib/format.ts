@@ -1,4 +1,4 @@
-import type { LibraryStatus } from "@db/types";
+import type { LibraryStatus } from "@/db/types";
 
 const COUNTRY_LABELS: Record<string, string> = {
   JP: "manga",

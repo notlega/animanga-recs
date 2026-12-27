@@ -1,4 +1,5 @@
-import type { MediaType, NormalisedEntry } from "../../types";
+import type { MediaType, NormalisedEntry } from "@/crawl/types";
+
 import type { AniListMedia } from "./types";
 
 /** strips "(eps 17, 21)" style annotations from anilist staff roles */

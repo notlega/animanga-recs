@@ -1,4 +1,4 @@
-import type { Weights } from "@libs/config";
+import type { Weights } from "@/libs/config";
 
 export type { Weights };
 

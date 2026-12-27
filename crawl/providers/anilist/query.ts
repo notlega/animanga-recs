@@ -1,4 +1,4 @@
-import type { MediaType } from "../../types";
+import type { MediaType } from "@/crawl/types";
 
 export const ANILIST_ENDPOINT = "https://graphql.anilist.co";
 

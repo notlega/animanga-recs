@@ -1,8 +1,9 @@
-import { Badge } from "@components/ui/badge";
-import { Button } from "@components/ui/button";
-import { statusLabel } from "@lib/format";
-import type { LibraryRow } from "@server/queries";
 import { Link } from "@tanstack/react-router";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { statusLabel } from "@/lib/format";
+import type { LibraryRow } from "@/server/queries";
 
 /**
  * side-by-side per-source facts for a needs_review library row

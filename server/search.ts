@@ -1,6 +1,7 @@
-import type { Database } from "@db/types";
 import type { Kysely } from "kysely";
 import MiniSearch from "minisearch";
+
+import type { Database } from "@/db/types";
 
 export interface SearchIndex {
   search(query: string, limit: number): number[];

@@ -1,4 +1,4 @@
-import type { MediaType, PartitionSpec } from "@crawl/types";
+import type { MediaType, PartitionSpec } from "@/crawl/types";
 
 /**
  * mal allocates ids roughly sequentially per type, a small margin covers a

@@ -1,12 +1,14 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { openDb } from "@db/connection";
-import type { Database } from "@db/types";
-import { quantizeVector } from "@recs/embeddings";
-import { similar } from "@recs/engine";
+
 import type { Kysely } from "kysely";
 import { afterAll, expect, it } from "vitest";
+
+import { openDb } from "@/db/connection";
+import type { Database } from "@/db/types";
+import { quantizeVector } from "@/recs/embeddings";
+import { similar } from "@/recs/engine";
 
 const dir = mkdtempSync(join(tmpdir(), "similar-"));
 

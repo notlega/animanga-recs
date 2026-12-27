@@ -1,5 +1,6 @@
-import { malProvider } from "@library/providers/mal/parse";
 import { describe, expect, it } from "vitest";
+
+import { malProvider } from "@/library/providers/mal/parse";
 
 const parseMalExport = malProvider.parse;
 

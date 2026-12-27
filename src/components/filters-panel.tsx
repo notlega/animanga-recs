@@ -1,4 +1,6 @@
-import { Switch } from "@components/ui/switch";
+import { useEffect, useRef, useState } from "react";
+
+import { Switch } from "@/components/ui/switch";
 import {
   ANIME_FORMATS,
   type CatalogSearchParams,
@@ -11,8 +13,7 @@ import {
   STATUSES,
   TYPES,
   toFilters,
-} from "@lib/filters";
-import { useEffect, useRef, useState } from "react";
+} from "@/lib/filters";
 
 /** facet select fields with fixed option lists */
 const FACET_SELECTS: {

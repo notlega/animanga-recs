@@ -1,5 +1,6 @@
-import { countLabel, scoreLabel } from "@lib/format";
 import { Link } from "@tanstack/react-router";
+
+import { countLabel, scoreLabel } from "@/lib/format";
 
 export interface MediaGridRow {
   /** catalog row id */

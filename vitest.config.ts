@@ -15,29 +15,8 @@ export default defineConfig({
   resolve: {
     alias: [
       {
-        find: "@crawl",
-        replacement: new URL("./crawl", import.meta.url).pathname,
-      },
-      { find: "@db", replacement: new URL("./db", import.meta.url).pathname },
-      {
-        find: "@library",
-        replacement: new URL("./library", import.meta.url).pathname,
-      },
-      {
-        find: "@libs",
-        replacement: new URL("./libs", import.meta.url).pathname,
-      },
-      {
-        find: "@recs",
-        replacement: new URL("./recs", import.meta.url).pathname,
-      },
-      {
-        find: "@scripts",
-        replacement: new URL("./scripts", import.meta.url).pathname,
-      },
-      {
-        find: "@server",
-        replacement: new URL("./server", import.meta.url).pathname,
+        find: "@/",
+        replacement: new URL("./", import.meta.url).pathname,
       },
     ],
   },

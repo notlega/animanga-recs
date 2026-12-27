@@ -1,8 +1,9 @@
-import { normaliseMedia } from "@crawl/providers/anilist/normalise";
-import { anilistPartitions } from "@crawl/providers/anilist/partitions";
-import { buildQuery } from "@crawl/providers/anilist/query";
-import type { AniListMedia } from "@crawl/providers/anilist/types";
 import { describe, expect, it } from "vitest";
+
+import { normaliseMedia } from "@/crawl/providers/anilist/normalise";
+import { anilistPartitions } from "@/crawl/providers/anilist/partitions";
+import { buildQuery } from "@/crawl/providers/anilist/query";
+import type { AniListMedia } from "@/crawl/providers/anilist/types";
 
 describe("anilistPartitions", () => {
   it("splits known-overflow manga partitions by year", () => {

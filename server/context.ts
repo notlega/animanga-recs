@@ -1,12 +1,13 @@
-import { openDb } from "@db/connection";
-import type { Database } from "@db/types";
-import { loadConfig } from "@libs/config";
-import { MEDIA_TYPES } from "@libs/consts";
-import { loadTaxonomy } from "@libs/taxonomy";
-import type { RecResult } from "@recs/engine";
-import type { Weights } from "@recs/score";
-import { loadSearchIndex, type SearchIndex } from "@server/search";
 import type { Kysely } from "kysely";
+
+import { openDb } from "@/db/connection";
+import type { Database } from "@/db/types";
+import { loadConfig } from "@/libs/config";
+import { MEDIA_TYPES } from "@/libs/consts";
+import { loadTaxonomy } from "@/libs/taxonomy";
+import type { RecResult } from "@/recs/engine";
+import type { Weights } from "@/recs/score";
+import { loadSearchIndex, type SearchIndex } from "@/server/search";
 
 export interface ServerContext {
   db: Kysely<Database>;

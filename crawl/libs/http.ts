@@ -1,4 +1,4 @@
-import type { FetchLike } from "../types";
+import type { FetchLike } from "@/crawl/types";
 
 /**
  * provider pacing floors, measured 2026-12

@@ -1,7 +1,8 @@
 import { access, mkdir, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 
-import type { CrawlPair, PageAdapter } from "../types";
+import type { CrawlPair, PageAdapter } from "@/crawl/types";
+
 import { archiveOutput } from "./archive";
 import {
   type CheckpointState,

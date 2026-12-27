@@ -1,14 +1,4 @@
 import {
-  DetailSkeleton,
-  GridSkeleton,
-  TableSkeleton,
-} from "@components/loading";
-import { SiteNav } from "@components/site-nav";
-import { catalogSearchSchema, recsFilters } from "@lib/filters";
-import { queryUtils } from "@lib/orpc";
-import { queryClient } from "@lib/query";
-import { LIBRARY_SORTS } from "@libs/consts";
-import {
   createRootRoute,
   createRoute,
   createRouter,
@@ -19,6 +9,17 @@ import {
 } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { z } from "zod";
+
+import {
+  DetailSkeleton,
+  GridSkeleton,
+  TableSkeleton,
+} from "@/components/loading";
+import { SiteNav } from "@/components/site-nav";
+import { catalogSearchSchema, recsFilters } from "@/lib/filters";
+import { queryUtils } from "@/lib/orpc";
+import { queryClient } from "@/lib/query";
+import { LIBRARY_SORTS } from "@/libs/consts";
 
 /** page titles by route shape, checked in order */
 const TITLE_PATTERNS: [RegExp, string][] = [
@@ -94,7 +95,7 @@ const indexRoute = createRoute({
       queryUtils.facets.queryOptions({ input: undefined }),
     );
   },
-  component: lazyRouteComponent(() => import("@routes/search-page")),
+  component: lazyRouteComponent(() => import("@/routes/search-page")),
 });
 
 const browseSearchSchema = catalogSearchSchema.extend({
@@ -111,14 +112,14 @@ const browseRoute = createRoute({
       queryUtils.facets.queryOptions({ input: undefined }),
     );
   },
-  component: lazyRouteComponent(() => import("@routes/browse-page")),
+  component: lazyRouteComponent(() => import("@/routes/browse-page")),
 });
 
 const forYouRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/for-you",
   validateSearch: catalogSearchSchema,
-  component: lazyRouteComponent(() => import("@routes/for-you-page")),
+  component: lazyRouteComponent(() => import("@/routes/for-you-page")),
 });
 
 const mediaRoute = createRoute({
@@ -141,7 +142,7 @@ const mediaRoute = createRoute({
     );
   },
   pendingComponent: DetailSkeleton,
-  component: lazyRouteComponent(() => import("@routes/media-page")),
+  component: lazyRouteComponent(() => import("@/routes/media-page")),
 });
 
 const librarySearchSchema = z.object({
@@ -171,13 +172,13 @@ const libraryIndexRoute = createRoute({
     );
   },
   pendingComponent: TableSkeleton,
-  component: lazyRouteComponent(() => import("@routes/library-page")),
+  component: lazyRouteComponent(() => import("@/routes/library-page")),
 });
 
 const libraryConflictsRoute = createRoute({
   getParentRoute: () => libraryRoute,
   path: "conflicts",
-  component: lazyRouteComponent(() => import("@routes/conflicts-page")),
+  component: lazyRouteComponent(() => import("@/routes/conflicts-page")),
 });
 
 const routeTree = rootRoute.addChildren([

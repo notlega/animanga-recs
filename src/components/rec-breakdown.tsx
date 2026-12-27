@@ -1,7 +1,7 @@
-import { Badge } from "@components/ui/badge";
-import { countLabel, scoreLabel } from "@lib/format";
-import type { RecResult } from "@recs/engine";
-import type { Weights } from "@recs/score";
+import { Badge } from "@/components/ui/badge";
+import { countLabel, scoreLabel } from "@/lib/format";
+import type { RecResult } from "@/recs/engine";
+import type { Weights } from "@/recs/score";
 
 const BLOCK_LABELS = [
   ["genres", "genres"],

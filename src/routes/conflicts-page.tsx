@@ -1,12 +1,13 @@
-import { Breadcrumbs } from "@components/breadcrumbs";
-import { ConflictCard } from "@components/conflict-card";
-import { Badge } from "@components/ui/badge";
-import { Button } from "@components/ui/button";
-import { scoreLabel } from "@lib/format";
-import { queryUtils } from "@lib/orpc";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
+
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { ConflictCard } from "@/components/conflict-card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { scoreLabel } from "@/lib/format";
+import { queryUtils } from "@/lib/orpc";
 
 export default function ConflictsPage() {
   const queryClient = useQueryClient();

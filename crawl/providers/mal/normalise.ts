@@ -1,4 +1,4 @@
-import type { MediaType, NormalisedEntry } from "@crawl/types";
+import type { MediaType, NormalisedEntry } from "@/crawl/types";
 
 /** edge payload genre block, the name is all the pipeline consumes */
 interface NamedBlock {

@@ -1,15 +1,16 @@
-import { deriveScoreRanks } from "@db/build-db";
-import { openDb } from "@db/connection";
-import type { Database } from "@db/types";
-import { applyLibraryEdit, resolveReviewEntry } from "@library/edit";
+import type { InsertObject, Kysely } from "kysely";
+import { beforeEach, describe, expect, it } from "vitest";
+
+import { deriveScoreRanks } from "@/db/build-db";
+import { openDb } from "@/db/connection";
+import type { Database } from "@/db/types";
+import { applyLibraryEdit, resolveReviewEntry } from "@/library/edit";
 import {
   browsePage,
   libraryList,
   mediaDetail,
   reviewQueueList,
-} from "@server/queries";
-import type { InsertObject, Kysely } from "kysely";
-import { beforeEach, describe, expect, it } from "vitest";
+} from "@/server/queries";
 
 describe("server queries", () => {
   let db: Kysely<Database>;

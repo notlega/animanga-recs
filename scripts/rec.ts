@@ -1,7 +1,7 @@
-import { openDb } from "@db/connection";
-import { fail, runCli } from "@libs/cli";
-import { loadConfig } from "@libs/config";
-import { similar } from "@recs/engine";
+import { openDb } from "@/db/connection";
+import { fail, runCli } from "@/libs/cli";
+import { loadConfig } from "@/libs/config";
+import { similar } from "@/recs/engine";
 
 const helpMessage = `
 USAGE: rec [internalId] [--help]

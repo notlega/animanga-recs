@@ -1,8 +1,9 @@
-import { cn } from "@lib/utils";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import type * as React from "react";
 import { forwardRef } from "react";
+
+import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
   "inline-flex items-center justify-center gap-1.5 rounded-md border border-transparent text-sm font-medium disabled:pointer-events-none disabled:opacity-50",

@@ -1,5 +1,6 @@
-import type { Database, LibraryStatus } from "@db/types";
 import type { Kysely } from "kysely";
+
+import type { Database, LibraryStatus } from "@/db/types";
 
 export interface LibraryEdit {
   status?: LibraryStatus;

@@ -4,12 +4,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { Worker } from "node:worker_threads";
-import { openDb } from "@db/connection";
-import type { Database } from "@db/types";
-import { runCli } from "@libs/cli";
-import { loadConfig } from "@libs/config";
+
 import type { Kysely } from "kysely";
 import { sql } from "kysely";
+
+import { openDb } from "@/db/connection";
+import type { Database } from "@/db/types";
+import { runCli } from "@/libs/cli";
+import { loadConfig } from "@/libs/config";
 
 const helpMessage = `
 USAGE: embed:db [--full] [--shard N] [--shards N] [--debug] [--help]

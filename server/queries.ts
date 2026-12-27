@@ -1,9 +1,13 @@
+import type { Kysely, SelectQueryBuilder } from "kysely";
+import { sql } from "kysely";
+import { z } from "zod";
+
 import type {
   Database,
   LibraryStatus,
   LibraryTable,
   MediaTable,
-} from "@db/types";
+} from "@/db/types";
 import {
   BROWSE_SORTS,
   type BrowseSort,
@@ -12,10 +16,7 @@ import {
   type LibrarySort,
   MEDIA_TYPES,
   PAGE_SIZE,
-} from "@libs/consts";
-import type { Kysely, SelectQueryBuilder } from "kysely";
-import { sql } from "kysely";
-import { z } from "zod";
+} from "@/libs/consts";
 
 export { PAGE_SIZE };
 

@@ -1,16 +1,17 @@
-import { FiltersPanel } from "@components/filters-panel";
-import { GridSkeleton } from "@components/loading";
-import { MediaGrid } from "@components/media-grid";
-import { Pagination } from "@components/pagination";
-import { Button } from "@components/ui/button";
-import { Input } from "@components/ui/input";
-import { type FilterKey, SEARCH_SORTS, toFilters } from "@lib/filters";
-import { useDebounced } from "@lib/hooks";
-import { queryUtils } from "@lib/orpc";
-import { PAGE_SIZE } from "@libs/consts";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { useState } from "react";
+
+import { FiltersPanel } from "@/components/filters-panel";
+import { GridSkeleton } from "@/components/loading";
+import { MediaGrid } from "@/components/media-grid";
+import { Pagination } from "@/components/pagination";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { type FilterKey, SEARCH_SORTS, toFilters } from "@/lib/filters";
+import { useDebounced } from "@/lib/hooks";
+import { queryUtils } from "@/lib/orpc";
+import { PAGE_SIZE } from "@/libs/consts";
 
 /** facet and scope options change only with a server restart */
 const OPTIONS_STALE_TIME = 300_000;

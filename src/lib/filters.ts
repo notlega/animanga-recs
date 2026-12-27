@@ -1,11 +1,12 @@
+import { z } from "zod";
+
 import {
   BROWSE_SORTS as BROWSE_SORT_VALUES,
   CATALOG_SORTS,
   LIBRARY_SORTS,
   type LibrarySort,
   MEDIA_TYPES,
-} from "@libs/consts";
-import { z } from "zod";
+} from "@/libs/consts";
 
 /**
  * facet and sort literals for the web bundle

@@ -1,9 +1,10 @@
-import { openDb } from "@db/connection";
-import type { Database } from "@db/types";
-import { createMatcher, diceSimilarity } from "@library/match";
-import type { LibraryImportEntry } from "@library/types";
 import type { Kysely } from "kysely";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+
+import { openDb } from "@/db/connection";
+import type { Database } from "@/db/types";
+import { createMatcher, diceSimilarity } from "@/library/match";
+import type { LibraryImportEntry } from "@/library/types";
 
 let db: Kysely<Database>;
 

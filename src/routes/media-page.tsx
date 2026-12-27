@@ -1,15 +1,3 @@
-import { FiltersPanel } from "@components/filters-panel";
-import { DetailSkeleton } from "@components/loading";
-import { RecBreakdown } from "@components/rec-breakdown";
-import { Badge } from "@components/ui/badge";
-import { recsFilters } from "@lib/filters";
-import {
-  countLabel,
-  countryLabel,
-  refUrl,
-  synopsisSegments,
-} from "@lib/format";
-import { queryUtils } from "@lib/orpc";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import {
   Link,
@@ -17,6 +5,19 @@ import {
   useParams,
   useSearch,
 } from "@tanstack/react-router";
+
+import { FiltersPanel } from "@/components/filters-panel";
+import { DetailSkeleton } from "@/components/loading";
+import { RecBreakdown } from "@/components/rec-breakdown";
+import { Badge } from "@/components/ui/badge";
+import { recsFilters } from "@/lib/filters";
+import {
+  countLabel,
+  countryLabel,
+  refUrl,
+  synopsisSegments,
+} from "@/lib/format";
+import { queryUtils } from "@/lib/orpc";
 
 export default function MediaPage() {
   const { id } = useParams({ from: "/media/$id" });

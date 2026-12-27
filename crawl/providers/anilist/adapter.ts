@@ -1,5 +1,6 @@
-import { ensureOk } from "../../libs/http";
-import type { MediaType, PageAdapter, PartitionSpec } from "../../types";
+import { ensureOk } from "@/crawl/libs/http";
+import type { MediaType, PageAdapter, PartitionSpec } from "@/crawl/types";
+
 import { normaliseMedia } from "./normalise";
 import { type AniListPartition, anilistPartitions } from "./partitions";
 import { ANILIST_ENDPOINT, buildQuery } from "./query";
