@@ -21,6 +21,7 @@ async function seedMedia(options: {
   externalId: string;
   titleRomaji?: string;
   titleEnglish?: string;
+  format?: string;
   malRef?: string;
 }): Promise<number> {
   const [row] = await db
@@ -31,6 +32,7 @@ async function seedMedia(options: {
       external_id: options.externalId,
       title_romaji: options.titleRomaji ?? null,
       title_english: options.titleEnglish ?? null,
+      format: options.format ?? null,
       updated_at: "2026-01-01T00:00:00Z",
     })
     .returning("internal_id")
@@ -190,5 +192,50 @@ describe("createMatcher", () => {
     );
 
     expect(result.kind).toBe("unmatched");
+  });
+
+  it("queues a fuzzy near-tie that straddles format classes", async () => {
+    await seedMedia({
+      type: "anime",
+      externalId: "10",
+      titleRomaji: "Tonikaku Kawaii",
+      format: "Tv",
+    });
+    await seedMedia({
+      type: "anime",
+      externalId: "11",
+      titleRomaji: "Tonikaku Kawaii",
+      format: "Special",
+    });
+    const matcher = createMatcher(db, "mal");
+    const result = await matcher.resolve(
+      entry({ sourceRef: "103", title: "Tonikaku Kawaii" }),
+    );
+
+    expect(result.kind).toBe("ambiguous");
+    expect(result.internalId).toBeNull();
+    expect(result.candidates).toHaveLength(2);
+  });
+
+  it("keeps a decisive fuzzy match over a distant other-format rival", async () => {
+    const internalId = await seedMedia({
+      type: "anime",
+      externalId: "12",
+      titleRomaji: "Cowboy Bebop",
+      format: "Tv",
+    });
+    await seedMedia({
+      type: "anime",
+      externalId: "13",
+      titleRomaji: "Cowboy Bebop Tengoku no Tobira",
+      format: "Movie",
+    });
+    const matcher = createMatcher(db, "mal");
+    const result = await matcher.resolve(
+      entry({ sourceRef: "104", title: "Cowboy Bebop" }),
+    );
+
+    expect(result.kind).toBe("fuzzy");
+    expect(result.internalId).toBe(internalId);
   });
 });

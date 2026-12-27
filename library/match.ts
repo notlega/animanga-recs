@@ -20,6 +20,14 @@ const LENGTH_GATE = FUZZY_THRESHOLD - 0.05;
 /** maximum candidate ids stored on a review queue row */
 const MAX_CANDIDATES = 5;
 
+/**
+ * gap under which a different-format rival counts as a straddle
+ *
+ * a special entry that sits this close to a tv parent on title alone
+ * folds onto the wrong work, so the pair queues instead
+ */
+const FORMAT_MARGIN = 0.05;
+
 /** how an import entry resolved against the catalog */
 export type MatchKind = "direct" | "fuzzy" | "ambiguous" | "unmatched";
 
@@ -102,6 +110,9 @@ export function diceSimilarity(a: string, b: string): number {
 interface TitleCandidate {
   internalId: number;
 
+  /** media format, null when the row carries none */
+  format: string | null;
+
   /** normalised title variants, empty strings removed */
   titles: string[];
 }
@@ -122,12 +133,19 @@ async function loadTitleCandidates(
 ): Promise<TitleCandidate[]> {
   const rows = await db
     .selectFrom("media")
-    .select(["internal_id", "title_romaji", "title_english", "title_native"])
+    .select([
+      "internal_id",
+      "title_romaji",
+      "title_english",
+      "title_native",
+      "format",
+    ])
     .where("type", "=", mediaType)
     .execute();
 
   return rows.map((row) => ({
     internalId: row.internal_id,
+    format: row.format,
     titles: [row.title_romaji, row.title_english, row.title_native]
       .filter(
         (title): title is string => title !== null && title.trim().length > 0,
@@ -252,19 +270,44 @@ export function createMatcher(db: Kysely<Database>, providerId: string) {
     const ranked = (candidates.get(entry.mediaType) ?? [])
       .map((candidate) => ({
         internalId: candidate.internalId,
+        format: candidate.format,
         similarity: bestSimilarity(candidate, title),
       }))
       .sort((a, b) => b.similarity - a.similarity)
       .slice(0, MAX_CANDIDATES);
 
     const best = ranked[0];
-    const decisive = best !== undefined && best.similarity >= FUZZY_THRESHOLD;
+
+    if (best === undefined || best.similarity < FUZZY_THRESHOLD) {
+      return {
+        kind: "unmatched",
+        internalId: null,
+        candidates: ranked.map((r) => r.internalId),
+        similarity: best?.similarity ?? 0,
+      };
+    }
+
+    const rival = ranked.find(
+      (candidate) =>
+        candidate.format !== null &&
+        candidate.format !== best.format &&
+        best.similarity - candidate.similarity < FORMAT_MARGIN,
+    );
+
+    if (rival !== undefined) {
+      return {
+        kind: "ambiguous",
+        internalId: null,
+        candidates: ranked.map((r) => r.internalId),
+        similarity: best.similarity,
+      };
+    }
 
     return {
-      kind: decisive ? "fuzzy" : "unmatched",
-      internalId: decisive ? best.internalId : null,
+      kind: "fuzzy",
+      internalId: best.internalId,
       candidates: ranked.map((r) => r.internalId),
-      similarity: best?.similarity ?? 0,
+      similarity: best.similarity,
     };
   }
 
