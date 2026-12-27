@@ -1,13 +1,11 @@
-import { ensureOk } from "@crawl/libs/http";
-import { JIKAN_BASE_URL } from "@crawl/providers/mal-enrich/jikan";
-import { TENRAI_BASE_URL } from "@crawl/providers/mal-enrich/tenrai";
+import { ensureOk } from "@/crawl/libs/http";
 import type {
   FetchLike,
   MediaType,
   NormalisedEntry,
   PageAdapter,
   PartitionSpec,
-} from "@crawl/types";
+} from "@/crawl/types";
 
 import {
   type MalEdgeFullPayload,
@@ -15,6 +13,11 @@ import {
   normaliseMalEntry,
 } from "./normalise";
 import { bandBounds, IDS_PER_PAGE, malPartitions } from "./partitions";
+
+// jikan-edge sustains 60/min, tenrai 120/min with a 4/s burst; the
+// pacing lives on the rate limited fetches the registry composes
+const JIKAN_BASE_URL = "https://jikan.lucashdo.com/v1";
+const TENRAI_BASE_URL = "https://api.tenrai.org/v1";
 
 type MalLane = "edge" | "tenrai";
 

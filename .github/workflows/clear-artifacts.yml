@@ -30,7 +30,7 @@ jobs:
           fi
 
           if [ "$released_at" ">" "$stage_at" ]; then
-            for id in $(gh api "repos/$REPO/actions/artifacts" --jq '.artifacts[] | select(.name != "mal-enrichment") | .id'); do
+            for id in $(gh api "repos/$REPO/actions/artifacts" --jq '.artifacts[].id'); do
               gh api -X DELETE "repos/$REPO/actions/artifacts/$id"
             done
           else

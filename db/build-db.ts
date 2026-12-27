@@ -1,20 +1,21 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { hasCheckpoint } from "@crawl/libs/checkpoint";
-import { indexedLines } from "@crawl/libs/jsonl";
-import type { EnrichmentRecord } from "@crawl/providers/mal-enrich/types";
-import { CliError, fail } from "@libs/cli";
-import { loadConfig } from "@libs/config";
+
+import type { Kysely } from "kysely";
+import { sql } from "kysely";
+
+import { hasCheckpoint } from "@/crawl/libs/checkpoint";
+import { indexedLines } from "@/crawl/libs/jsonl";
+import { CliError, fail } from "@/libs/cli";
+import { loadConfig } from "@/libs/config";
 import {
   MEDIA_TYPES,
   type MediaType,
   PROVIDERS,
   type ProviderId,
-} from "@libs/consts";
-import { loadTaxonomy } from "@libs/taxonomy";
-import type { Kysely } from "kysely";
-import { sql } from "kysely";
+} from "@/libs/consts";
+import { loadTaxonomy } from "@/libs/taxonomy";
 
 import type { NormalisedEntry } from "../crawl/types";
 import { openDb } from "./connection";
@@ -51,14 +52,6 @@ EXAMPLES:
 /** entries per ingest transaction, one commit and one fsync each */
 const CHUNK = 5000;
 
-/**
- * entries per mal stats upsert statement
- *
- * 9 bound columns per row, sqlite caps one statement at 32768 variables,
- * so 3000 x 9 = 27000 fits where the 5000-row ingest chunk does not
- */
-const MAL_STATS_CHUNK = 3000;
-
 /** the raw provider-type partitions build-db ingests, in build order */
 const RAW_SOURCES: [ProviderId, MediaType][] = [
   ["anilist", "anime"],
@@ -93,120 +86,12 @@ export async function deriveScoreRanks(db: Kysely<Db>): Promise<void> {
   `.execute(db);
 }
 
-/** one sidecar line shaped for the mal_stats upsert */
-type MalStatsRow = {
-  mal_id: string;
-  type: "anime" | "manga";
-  score: number | null;
-  scored_by: number | null;
-  rank: number | null;
-  popularity: number | null;
-  members: number | null;
-  title_japanese: string | null;
-  source: string;
-  error: string | null;
-};
-
-/**
- * ingests the mal enrichment sidecar
- *
- * upserts by mal id and media type, last line wins, so reruns and resume
- * duplicates stay idempotent. the table survives rebuilds, media.score and
- * score_rank are never touched by these rows
- *
- * @param db - open database handle
- * @param path - the sidecar jsonl path
- * @returns the number of rows ingested
- */
-export async function ingestMalStats(
-  db: Kysely<Db>,
-  path: string,
-): Promise<number> {
-  if (!existsSync(path)) {
-    console.info("mal enrichment: no sidecar in data/raw");
-
-    return 0;
-  }
-
-  let count = 0;
-  let rows: MalStatsRow[] = [];
-
-  for await (const [index, line] of indexedLines(path)) {
-    if (line.trim().length === 0) {
-      continue;
-    }
-
-    let record: EnrichmentRecord;
-
-    try {
-      record = JSON.parse(line) as EnrichmentRecord;
-    } catch (error) {
-      throw new Error(
-        `${path} line ${index + 1}: ${error instanceof Error ? error.message : "unparseable json"}`,
-      );
-    }
-
-    rows.push({
-      mal_id: String(record.malId),
-      type: record.type,
-      score: record.score,
-      scored_by: record.scoredBy,
-      rank: record.rank,
-      popularity: record.popularity,
-      members: record.members,
-      title_japanese: record.titleJapanese,
-      source: record.source,
-      error: record.error,
-    });
-
-    if (rows.length === MAL_STATS_CHUNK) {
-      await upsertMalStats(db, rows);
-
-      count += rows.length;
-      rows = [];
-    }
-  }
-
-  if (rows.length > 0) {
-    await upsertMalStats(db, rows);
-
-    count += rows.length;
-  }
-
-  console.info(`mal enrichment: ${count} rows`);
-
-  return count;
-}
-
-async function upsertMalStats(
-  db: Kysely<Db>,
-  rows: MalStatsRow[],
-): Promise<void> {
-  await db
-    .insertInto("media_mal_stats")
-    .values(rows)
-    .onConflict((oc) =>
-      oc.columns(["mal_id", "type"]).doUpdateSet((eb) => ({
-        score: eb.ref("excluded.score"),
-        scored_by: eb.ref("excluded.scored_by"),
-        rank: eb.ref("excluded.rank"),
-        popularity: eb.ref("excluded.popularity"),
-        members: eb.ref("excluded.members"),
-        title_japanese: eb.ref("excluded.title_japanese"),
-        source: eb.ref("excluded.source"),
-        error: eb.ref("excluded.error"),
-      })),
-    )
-    .execute();
-}
-
 /**
  * derives mal stats rows from the ingested catalog
  *
  * one row per mal media row, straight from the columns the crawl wrote.
- * runs after the sidecar ingest so the crawl wins collisions with the
- * fresher same-day numbers, and dead ids never appear because absent
- * jsonl ids produce no media row
+ * the upsert refreshes values every build so the freshest crawl wins,
+ * and dead ids never appear because absent jsonl ids produce no media row
  *
  * @param db - open catalog database
  * @returns the number of rows written
@@ -613,8 +498,6 @@ async function main(): Promise<number> {
 
     await sql`drop table build_seen`.execute(db);
   }
-
-  await ingestMalStats(db, join(config.dataDir, "raw", "mal-enrichment.jsonl"));
 
   await deriveMalStatsFromMedia(db);
 
