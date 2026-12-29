@@ -476,6 +476,19 @@ async function pruneMembers(trx: Transaction<Database>): Promise<void> {
     trx,
   );
 
+  // franchise membership re-homes to the canonical row so the lineup and the
+  // exclusion keep working after members fold, single source of the cluster id
+  await sql`
+    insert or ignore into media_franchises (internal_id, franchise_id)
+    select distinct m.canonical, f.franchise_id
+    from media_franchises f
+    join unify_members m on m.member = f.internal_id
+  `.execute(trx);
+
+  await sql`delete from media_franchises where internal_id in (select member from unify_members)`.execute(
+    trx,
+  );
+
   await sql`
     insert or ignore into media_ids (internal_id, provider, external_id)
     select distinct m.canonical, c.provider, c.external_id

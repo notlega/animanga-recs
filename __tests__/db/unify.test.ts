@@ -442,4 +442,38 @@ describe("unify", () => {
     expect(tags).toHaveLength(1);
     expect(people).toHaveLength(1);
   });
+
+  it("re-homes franchise membership to the canonical row on prune", async () => {
+    const mangabakaId = (
+      await db
+        .selectFrom("media")
+        .select("internal_id")
+        .where("provider", "=", "mangabaka")
+        .executeTakeFirstOrThrow()
+    ).internal_id;
+
+    const anilistId = (
+      await db
+        .selectFrom("media")
+        .select("internal_id")
+        .where("provider", "=", "anilist")
+        .executeTakeFirstOrThrow()
+    ).internal_id;
+
+    await db
+      .insertInto("media_franchises")
+      .values({ internal_id: mangabakaId, franchise_id: mangabakaId })
+      .execute();
+
+    await unify(db, { apply: true, prune: true });
+
+    const franchises = await db
+      .selectFrom("media_franchises")
+      .selectAll()
+      .execute();
+
+    expect(franchises).toEqual([
+      { internal_id: anilistId, franchise_id: mangabakaId },
+    ]);
+  });
 });

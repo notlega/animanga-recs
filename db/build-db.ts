@@ -15,6 +15,7 @@ import {
   PROVIDERS,
   type ProviderId,
 } from "@/libs/consts";
+import { deriveFranchises } from "@/libs/franchise";
 import { loadTaxonomy } from "@/libs/taxonomy";
 
 import type { NormalisedEntry } from "../crawl/types";
@@ -504,6 +505,12 @@ async function main(): Promise<number> {
   await deriveMalStatsFromMedia(db);
 
   await deriveScoreRanks(db);
+
+  const franchiseStats = await deriveFranchises(db);
+
+  console.info(
+    `franchises: ${franchiseStats.clusters} clusters, ${franchiseStats.members} members, ${franchiseStats.dropped} relations unresolved`,
+  );
 
   await db
     .insertInto("meta")
