@@ -7,11 +7,12 @@ import { GridSkeleton } from "@/components/loading";
 import { MediaGrid, type MediaGridRow } from "@/components/media-grid";
 import { type FilterKey, filterChips, recsFilters } from "@/lib/filters";
 import { queryUtils } from "@/lib/orpc";
+import { MEDIA_TYPES } from "@/libs/consts";
 
 /** facet and scope options change only with a server restart */
 const OPTIONS_STALE_TIME = 300_000;
 
-const TYPE_ORDER = ["anime", "manga"] as const;
+const TYPE_ORDER = MEDIA_TYPES;
 
 type TypeTab = (typeof TYPE_ORDER)[number];
 

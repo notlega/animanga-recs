@@ -1,5 +1,7 @@
 import { type Kysely, sql, type Transaction } from "kysely";
 
+import type { ProviderId } from "@/libs/consts";
+
 import type { Database } from "./types";
 
 /** remap rows per staging insert batch */
@@ -96,11 +98,14 @@ function union(parent: Map<number, number>, a: number, b: number): void {
  * @param members - the component members
  * @returns the canonical internal id
  */
+/** provider rank for canonical picks, anilist first for metadata, mal for the import and stats keys */
+const CANONICAL_PROVIDER_RANK: ProviderId[] = ["anilist", "mal"];
+
 function pickCanonical(
   providers: Map<number, string>,
   members: number[],
 ): number {
-  for (const provider of ["anilist", "mal"]) {
+  for (const provider of CANONICAL_PROVIDER_RANK) {
     const member = members.find((id) => providers.get(id) === provider);
 
     if (member !== undefined) {

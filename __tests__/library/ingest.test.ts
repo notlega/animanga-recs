@@ -8,6 +8,7 @@ import type {
   LibraryImportEntry,
   LibraryImportProvider,
 } from "@/library/types";
+import type { MediaType } from "@/libs/consts";
 
 let db: Kysely<Database>;
 
@@ -25,7 +26,7 @@ const provider: LibraryImportProvider = {
 };
 
 async function seedMedia(options: {
-  type: string;
+  type: MediaType;
   externalId: string;
   titleRomaji: string;
   malRef: string;

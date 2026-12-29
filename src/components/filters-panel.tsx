@@ -14,6 +14,7 @@ import {
   TYPES,
   toFilters,
 } from "@/lib/filters";
+import type { MediaType } from "@/libs/consts";
 
 /** facet select fields with fixed option lists */
 const FACET_SELECTS: {
@@ -341,8 +342,10 @@ export function FiltersPanel({
   genreOptions: string[] | undefined;
   /** media types the site scope allows, all types when omitted */
   enabledTypes?: string[];
+
   /** the type whose format list applies, defaults to the type facet */
-  formatType?: "anime" | "manga";
+  formatType?: MediaType;
+
   /** facet keys the surface renders elsewhere or cannot use */
   hiddenKeys?: FilterKey[];
   onChange: (

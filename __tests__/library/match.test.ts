@@ -5,6 +5,7 @@ import { openDb } from "@/db/connection";
 import type { Database } from "@/db/types";
 import { createMatcher, diceSimilarity } from "@/library/match";
 import type { LibraryImportEntry } from "@/library/types";
+import type { MediaType } from "@/libs/consts";
 
 let db: Kysely<Database>;
 
@@ -17,7 +18,7 @@ afterEach(async () => {
 });
 
 async function seedMedia(options: {
-  type: string;
+  type: MediaType;
   externalId: string;
   titleRomaji?: string;
   titleEnglish?: string;

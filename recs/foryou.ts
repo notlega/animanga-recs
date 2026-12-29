@@ -1,6 +1,7 @@
 import { type Kysely, sql } from "kysely";
 
 import type { Database, LibraryStatus } from "@/db/types";
+import type { MediaType } from "@/libs/consts";
 import { dequantizeVector, EMBED_DIMS } from "@/recs/embeddings";
 import { loadRows, type RecResult, removeFromPool } from "@/recs/engine";
 import {
@@ -31,7 +32,7 @@ export const STATUS_WEIGHTS: Record<LibraryStatus, number> = {
 /** the taste profile of one library, per catalog type */
 export interface TasteVector {
   /** catalog type this taste belongs to */
-  type: string;
+  type: MediaType;
 
   /** weighted mean of member embeddings, l2 normalised */
   dense: Float32Array;
@@ -100,7 +101,7 @@ export async function libraryFingerprint(
  */
 export async function loadTasteVector(
   db: Kysely<Database>,
-  type: string,
+  type: MediaType,
 ): Promise<TasteVector | null> {
   const rows = await db
     .selectFrom("library")
@@ -281,7 +282,7 @@ const payloadCache = new Map<string, ForYouPayload>();
  */
 export async function forYou(
   db: Kysely<Database>,
-  type: string,
+  type: MediaType,
   weights: Weights,
   fingerprint: string,
   options?: { filters?: PoolFilters; nsfw?: boolean },
@@ -366,7 +367,7 @@ const vectorCache = new Map<string, VectorCache>();
  */
 async function loadVectors(
   db: Kysely<Database>,
-  type: string,
+  type: MediaType,
 ): Promise<VectorCache> {
   const countRow = await db
     .selectFrom("media")

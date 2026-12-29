@@ -6,6 +6,7 @@ import type {
   LibraryImportEntry,
   LibraryImportProvider,
 } from "@/library/types";
+import type { MediaType } from "@/libs/consts";
 
 /**
  * import outcome counters
@@ -205,7 +206,7 @@ export async function importEntries(
   db: Kysely<Database>,
   provider: LibraryImportProvider,
   entries: LibraryImportEntry[],
-  enabledTypes?: ReadonlySet<string>,
+  enabledTypes?: ReadonlySet<MediaType>,
 ): Promise<ImportStats> {
   const stats: ImportStats = {
     direct: 0,

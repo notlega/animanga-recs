@@ -129,7 +129,7 @@ function joinGenre(ids: string[]) {
  * falls back to undefined so a bad url degrades instead of erroring
  */
 export const catalogSearchSchema = z.object({
-  type: z.enum(["anime", "manga"]).optional().catch(undefined),
+  type: z.enum(MEDIA_TYPES).optional().catch(undefined),
   format: z.string().max(30).optional().catch(undefined),
   status: z.string().max(30).optional().catch(undefined),
   country: z.string().length(2).optional().catch(undefined),

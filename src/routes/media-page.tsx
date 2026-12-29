@@ -223,7 +223,7 @@ export default function MediaPage() {
           sort={undefined}
           sorts={[]}
           genreOptions={facetsQuery.data?.map((row) => row.canonical_id)}
-          formatType={media.type === "manga" ? "manga" : "anime"}
+          formatType={media.type}
           hiddenKeys={["type"]}
           onChange={(key, value) =>
             navigate({

@@ -15,6 +15,7 @@ import {
   type CatalogSort,
   type LibrarySort,
   MEDIA_TYPES,
+  type MediaType,
   PAGE_SIZE,
 } from "@/libs/consts";
 
@@ -131,7 +132,7 @@ export interface MediaDetail {
 
     provider: string;
     external_id: string;
-    type: string;
+    type: MediaType;
     title_romaji: string | null;
     title_english: string | null;
     title_native: string | null;
@@ -224,7 +225,7 @@ function parseScoreMeta(raw: string | null): {
 function withCatalogFilters<T extends Record<string, unknown>>(
   qb: SelectQueryBuilder<Database, "media", T>,
   filters: CatalogFilters,
-  enabledTypes: readonly string[],
+  enabledTypes: readonly MediaType[],
 ): SelectQueryBuilder<Database, "media", T> {
   const {
     type,
@@ -354,7 +355,7 @@ export async function browsePage(
   page: number,
   filters: CatalogFilters | null = null,
   sort: BrowseSort = "popularity",
-  enabledTypes: readonly string[] = MEDIA_TYPES,
+  enabledTypes: readonly MediaType[] = MEDIA_TYPES,
 ): Promise<BrowseResult> {
   const offset = (page - 1) * PAGE_SIZE;
 
@@ -411,7 +412,7 @@ export async function searchCatalog(
   ids: number[],
   filters: CatalogFilters | null = null,
   sort: CatalogSort = "relevance",
-  enabledTypes: readonly string[] = MEDIA_TYPES,
+  enabledTypes: readonly MediaType[] = MEDIA_TYPES,
 ): Promise<
   {
     internal_id: number;
@@ -536,11 +537,7 @@ export async function mediaDetail(
         "media_mal_stats.title_japanese",
       ])
       .where("media_mal_stats.error", "is", null)
-      .where(
-        "media_mal_stats.type",
-        "=",
-        media.type === "anime" ? "anime" : "manga",
-      )
+      .where("media_mal_stats.type", "=", media.type)
       .where(
         "media_mal_stats.mal_id",
         "in",
@@ -716,7 +713,7 @@ export async function libraryList(
   query: string | null = null,
   sort: LibrarySort = "updated",
   page: number = 1,
-  enabledTypes: ReadonlySet<string> = new Set(MEDIA_TYPES),
+  enabledTypes: ReadonlySet<MediaType> = new Set(MEDIA_TYPES),
 ): Promise<LibraryResult> {
   const pattern = query === null ? null : `%${query}%`;
   const offset = (page - 1) * PAGE_SIZE;

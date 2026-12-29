@@ -3,7 +3,7 @@ import type { Kysely } from "kysely";
 import { openDb } from "@/db/connection";
 import type { Database } from "@/db/types";
 import { loadConfig } from "@/libs/config";
-import { MEDIA_TYPES } from "@/libs/consts";
+import { MEDIA_TYPES, type MediaType } from "@/libs/consts";
 import { loadTaxonomy } from "@/libs/taxonomy";
 import type { RecResult } from "@/recs/engine";
 import type { Weights } from "@/recs/score";
@@ -15,7 +15,7 @@ export interface ServerContext {
   weights: Weights;
 
   /** media types switched on in config.json, drives catalog scoping */
-  enabledTypes: ReadonlySet<string>;
+  enabledTypes: ReadonlySet<MediaType>;
 
   /** canonical ids of adult-flagged taxonomy entries */
   adultIds: ReadonlySet<string>;

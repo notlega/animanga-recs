@@ -1,11 +1,13 @@
 import type { ColumnType, Generated, JSONColumnType } from "kysely";
 
+import type { MediaType } from "@/libs/consts";
+
 export interface MediaTable {
   /** row id, database generated */
   internal_id: Generated<number>;
 
   /** anime or manga */
-  type: string;
+  type: MediaType;
 
   /** owning provider namespace */
   provider: string;
@@ -235,7 +237,7 @@ export interface MalStatsTable {
   mal_id: string;
 
   /** media type of the mal namespace the id belongs to */
-  type: "anime" | "manga";
+  type: MediaType;
 
   /** provider mean on the mal 0-10 scale, null on permanent failure */
   score: number | null;
