@@ -23,6 +23,11 @@ const edgePayload = {
   themes: [{ name: "Space" }],
   demographics: [{ name: "Seinen" }],
   studios: [{ name: "Sunrise" }],
+  relations: [
+    { relation: "Sequel", malId: 2, type: "anime" },
+    { relation: "Parent story", malId: 3, type: "anime" },
+    { relation: "Other", malId: 9, type: "novel" },
+  ],
   aired: { from: "1998-04-03T00:00:00+00:00" },
 };
 
@@ -47,6 +52,16 @@ const v4Payload = {
   demographics: [{ name: "Josei" }],
   studios: [{ name: "Studio B" }],
   authors: [{ name: "Author A", role: "Story" }],
+  relations: [
+    {
+      relation: "Prequel",
+      entry: [{ mal_id: 1, type: "anime" }],
+    },
+    {
+      relation: "Character",
+      entry: [{ mal_id: 4, type: "anime" }],
+    },
+  ],
   aired: { from: "1999-05-01T00:00:00+00:00" },
 };
 
@@ -127,6 +142,10 @@ describe("mal adapter", () => {
     expect(first.studios).toEqual(["Studio B"]);
     expect(first.staff).toEqual([{ name: "Author A", role: "Story" }]);
     expect(first.coverUrl).toBe("https://cdn.example/l.jpg");
+    expect(first.relations).toEqual([
+      { relation: "prequel", type: "anime", externalId: "1" },
+      { relation: "character", type: "anime", externalId: "4" },
+    ]);
 
     const edgeEntry = result.entries.find((entry) => entry.externalId === "6");
 
@@ -149,6 +168,10 @@ describe("mal adapter", () => {
     expect(edgeEntry?.coverUrl).toBe(
       "https://cdn.myanimelist.net/images/anime/4/19644.jpg",
     );
+    expect(edgeEntry?.relations).toEqual([
+      { relation: "sequel", type: "anime", externalId: "2" },
+      { relation: "parent", type: "anime", externalId: "3" },
+    ]);
 
     const second = result.entries[1];
 

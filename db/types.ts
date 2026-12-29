@@ -110,6 +110,28 @@ export interface MediaPeopleTable {
   role: string;
 }
 
+export interface MediaRelationsTable {
+  /** owning media row */
+  internal_id: number;
+
+  /** media type of the related entry, targets live in the source provider namespace */
+  related_type: string;
+
+  /** id of the related entry in the source provider namespace */
+  related_external_id: string;
+
+  /** relation kind, lowercase snake_case */
+  relation: string;
+}
+
+export interface MediaFranchisesTable {
+  /** owning media row */
+  internal_id: number;
+
+  /** franchise cluster id, the lowest member internal id */
+  franchise_id: number;
+}
+
 /** canonical user library statuses, single source for the union */
 export const LIBRARY_STATUSES = [
   "watching",
@@ -254,6 +276,8 @@ export interface Database {
   media_genres: MediaGenresTable;
   media_tags: MediaTagsTable;
   media_people: MediaPeopleTable;
+  media_relations: MediaRelationsTable;
+  media_franchises: MediaFranchisesTable;
   media_mal_stats: MalStatsTable;
   media_embeddings: MediaEmbeddingsTable;
   library: LibraryTable;

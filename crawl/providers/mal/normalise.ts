@@ -1,8 +1,25 @@
-import type { MediaType, NormalisedEntry } from "@/crawl/types";
+import type { MediaType, NormalisedEntry, RelationEdge } from "@/crawl/types";
+import { isMediaType } from "@/libs/consts";
 
 /** edge payload genre block, the name is all the pipeline consumes */
 interface NamedBlock {
   name: string;
+}
+
+/** edge payload relation entry, flat list, live-verified 2026-12-27 on /v1/anime/31240/full */
+interface EdgeRelation {
+  relation: string;
+
+  malId: number;
+
+  type: string | null;
+}
+
+/** v4 payload relation group, entries grouped per label */
+interface V4RelationGroup {
+  relation: string;
+
+  entry?: { mal_id: number; type: string | null }[] | null;
 }
 
 /**
@@ -52,6 +69,8 @@ export interface MalEdgeFullPayload {
   studios: NamedBlock[];
 
   authors?: { name: string }[];
+
+  relations?: EdgeRelation[] | null;
 
   aired?: { from: string | null } | null;
 
@@ -108,6 +127,8 @@ export interface MalV4FullPayload {
 
   authors?: { name: string; role: string }[];
 
+  relations?: V4RelationGroup[] | null;
+
   aired?: { from: string | null } | null;
 
   published?: { from: string | null } | null;
@@ -134,6 +155,8 @@ interface MalCommon {
   studios: string[];
 
   staff: { name: string; role: string }[];
+
+  relations: RelationEdge[];
 
   score: number | null;
 
@@ -175,6 +198,79 @@ function names(blocks: NamedBlock[] | undefined): string[] {
     .filter((name) => name.length > 0);
 }
 
+/** mal page labels mapped to the lowercase pipeline labels, unlisted labels become "other" */
+const RELATION_LABELS: Record<string, string> = {
+  sequel: "sequel",
+  prequel: "prequel",
+  "parent story": "parent",
+  "side story": "side_story",
+  "spin-off": "spin_off",
+  "alternative version": "alternative",
+  "alternative setting": "alternative",
+  adaptation: "adaptation",
+  summary: "summary",
+  character: "character",
+  "full story": "source",
+};
+
+/** maps one mal relation label to the pipeline label */
+function relationLabel(raw: string): string {
+  return RELATION_LABELS[raw.toLowerCase()] ?? "other";
+}
+
+/**
+ * flattens the edge dialect relations to pipeline edges
+ *
+ * targets outside the two stored namespaces drop inside the guard, no null
+ * branch survives
+ *
+ * @param payload - the data block of an edge /full envelope
+ * @returns the relation edges
+ */
+function edgeRelations(payload: MalEdgeFullPayload): RelationEdge[] {
+  const edges: RelationEdge[] = [];
+
+  for (const relation of payload.relations ?? []) {
+    if (!isMediaType(relation.type)) {
+      continue;
+    }
+
+    edges.push({
+      relation: relationLabel(relation.relation),
+      type: relation.type,
+      externalId: String(relation.malId),
+    });
+  }
+
+  return edges;
+}
+
+/**
+ * flattens the v4 dialect relation groups to pipeline edges
+ *
+ * @param payload - the data block of a tenrai /full envelope
+ * @returns the relation edges
+ */
+function v4Relations(payload: MalV4FullPayload): RelationEdge[] {
+  const edges: RelationEdge[] = [];
+
+  for (const group of payload.relations ?? []) {
+    for (const entry of group.entry ?? []) {
+      if (!isMediaType(entry.type)) {
+        continue;
+      }
+
+      edges.push({
+        relation: relationLabel(group.relation),
+        type: entry.type,
+        externalId: String(entry.mal_id),
+      });
+    }
+  }
+
+  return edges;
+}
+
 /** reads the origin year out of an aired or published start date */
 function startYearOf(from: string | null | undefined): number | null {
   if (from === null || from === undefined || from.length < 4) {
@@ -213,6 +309,7 @@ function fromEdge(payload: MalEdgeFullPayload): MalCommon {
       name: author.name,
       role: "Story & Art",
     })),
+    relations: edgeRelations(payload),
     score: payload.score,
     scoredBy: payload.scoredBy,
     rank: payload.rank,
@@ -250,6 +347,7 @@ function fromV4(payload: MalV4FullPayload): MalCommon {
       name: author.name,
       role: author.role,
     })),
+    relations: v4Relations(payload),
     score: payload.score,
     scoredBy: payload.scored_by,
     rank: payload.rank,
@@ -298,6 +396,7 @@ export function normaliseMalEntry(
     })),
     studios: common.studios,
     staff: common.staff,
+    relations: common.relations,
     score: common.score,
     scoreRaw: {
       value: common.score,

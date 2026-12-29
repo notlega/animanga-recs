@@ -8,6 +8,7 @@ const MEDIA_FIELDS = `
     genres tags { name rank }
     studios(isMain: true) { nodes { name } }
     staff(perPage: 8, sort: FAVOURITES_DESC) { edges { role node { name { full } } } }
+    relations { edges { relationType node { id type } } }
     averageScore popularity format status seasonYear startDate { year } countryOfOrigin
     isAdult coverImage { extraLarge large }`;
 

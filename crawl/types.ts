@@ -38,6 +38,18 @@ export interface CrawlPair {
   type: MediaType;
 }
 
+/** one related entry as the provider reports it, provider namespace of the source */
+export interface RelationEdge {
+  /** relation kind, lowercase snake_case, unknown provider labels become "other" */
+  relation: string;
+
+  /** media type of the related entry, may differ from the source type */
+  type: MediaType;
+
+  /** id of the related entry in the source provider namespace */
+  externalId: string;
+}
+
 /**
  * provider agnostic normalised entry
  *
@@ -74,6 +86,9 @@ export interface NormalisedEntry {
   tags: { name: string; rank: number | null }[];
   studios: string[];
   staff: { name: string; role: string }[];
+
+  /** related entries, absent where the provider carries none or the jsonl predates relations */
+  relations?: RelationEdge[];
 
   /** provider aggregate mapped linearly to 0-100, display only, never merged downstream */
   score: number | null;

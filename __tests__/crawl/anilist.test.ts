@@ -116,6 +116,13 @@ const bebopRaw = {
       },
     ],
   },
+  relations: {
+    edges: [
+      { relationType: "SEQUEL", node: { id: 23, type: "ANIME" } },
+      { relationType: "ADAPTATION", node: { id: 10, type: "MANGA" } },
+      { relationType: "CHARACTER", node: { id: 42, type: "NOVEL" } },
+    ],
+  },
   averageScore: 86,
   popularity: 200000,
   format: "TV",
@@ -197,6 +204,15 @@ describe("normaliseMedia", () => {
     expect(
       normaliseMedia({ ...bebopRaw, isAdult: true }, "anime").isAdult,
     ).toBe(true);
+  });
+
+  it("maps relations to lowercase snake_case edges, non anime or manga targets drop", () => {
+    const entry = normaliseMedia(bebopRaw, "anime");
+
+    expect(entry.relations).toEqual([
+      { relation: "sequel", type: "anime", externalId: "23" },
+      { relation: "adaptation", type: "manga", externalId: "10" },
+    ]);
   });
 
   it("prefers the extraLarge cover and falls back to large", () => {

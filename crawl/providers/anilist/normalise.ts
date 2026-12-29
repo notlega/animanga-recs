@@ -1,4 +1,5 @@
-import type { MediaType, NormalisedEntry } from "@/crawl/types";
+import type { MediaType, NormalisedEntry, RelationEdge } from "@/crawl/types";
+import { isMediaType } from "@/libs/consts";
 
 import type { AniListMedia } from "./types";
 
@@ -37,7 +38,34 @@ function dedupeStaff(edges: StaffEdge[]): NormalisedEntry["staff"] {
     }
   }
 
-  return [...seen.entries()].map(([name, role]) => ({ name, role }));
+  const staff: NormalisedEntry["staff"] = [];
+
+  for (const [name, role] of seen.entries()) {
+    staff.push({ name, role });
+  }
+
+  return staff;
+}
+
+/** maps anilist relation enums to the lowercase pipeline labels, "SIDE_STORY" becomes "side_story" */
+function toRelationEdges(raw: AniListMedia): RelationEdge[] {
+  const edges: RelationEdge[] = [];
+
+  for (const edge of raw.relations?.edges ?? []) {
+    const type = edge.node.type.toLowerCase();
+
+    if (!isMediaType(type)) {
+      continue;
+    }
+
+    edges.push({
+      relation: edge.relationType.toLowerCase(),
+      type,
+      externalId: String(edge.node.id),
+    });
+  }
+
+  return edges;
 }
 
 /**
@@ -83,6 +111,7 @@ export function normaliseMedia(
       .map((node) => node.name)
       .filter((name) => name.length > 0),
     staff: dedupeStaff(raw.staff?.edges ?? []),
+    relations: toRelationEdges(raw),
     score: raw.averageScore,
     scoreRaw: {
       value: raw.averageScore,

@@ -14,6 +14,21 @@ export type CrawlableProviderId = (typeof CRAWLABLE_PROVIDERS)[number];
 export const MEDIA_TYPES = ["anime", "manga"] as const;
 export type MediaType = (typeof MEDIA_TYPES)[number];
 
+/**
+ * narrows an unverified wire value to the media type enum
+ *
+ * a named predicate so filter and loop guards drop invalid values without
+ * casts at the call site, the single parse door for provider strings
+ *
+ * @param type - value from a wire payload or database row, unverified
+ * @returns true when the value is a member of MEDIA_TYPES
+ */
+export function isMediaType(
+  type: string | null | undefined,
+): type is MediaType {
+  return MEDIA_TYPES.includes(type as MediaType);
+}
+
 /** orders the search pool, relevance preserves the minisearch rank */
 export const CATALOG_SORTS = [
   "relevance",

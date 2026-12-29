@@ -10,6 +10,9 @@ export interface AniListMedia {
   tags: { name: string; rank: number | null }[] | null;
   studios: { nodes: { name: string }[] } | null;
   staff: { edges: { role: string; node: { name: { full: string } } }[] } | null;
+  relations: {
+    edges: { relationType: string; node: { id: number; type: string } }[];
+  } | null;
   averageScore: number | null;
   popularity: number | null;
   format: string | null;

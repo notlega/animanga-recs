@@ -406,13 +406,15 @@ async function main(): Promise<number> {
     }
   }
 
-  // features and claims are pure derivatives of the jsonl, rebuilt wholesale
-  // so stale features never survive a provider being dropped from data/raw
+  // features, claims and relations are pure derivatives of the jsonl, rebuilt
+  // wholesale so stale features never survive a provider being dropped from
+  // data/raw. media_franchises stays out: deriveFranchises rebuilds it
   const featureTables = [
     "media_genres",
     "media_tags",
     "media_people",
     "media_ids",
+    "media_relations",
   ] as const;
 
   for (const table of featureTables) {

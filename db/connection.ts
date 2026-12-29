@@ -195,6 +195,50 @@ async function migrate(db: Kysely<Db>): Promise<void> {
     .column("person")
     .execute();
 
+  let relations = db.schema.createTable("media_relations").ifNotExists();
+
+  relations = relations
+    .addColumn("internal_id", "integer", (col) =>
+      col.references("media.internal_id").notNull(),
+    )
+    .addColumn("related_type", "text", (col) => col.notNull())
+    .addColumn("related_external_id", "text", (col) => col.notNull())
+    .addColumn("relation", "text", (col) => col.notNull())
+    .addPrimaryKeyConstraint("pk_media_relations", [
+      "internal_id",
+      "related_type",
+      "related_external_id",
+      "relation",
+    ]);
+
+  await relations.execute();
+
+  // the target index serves the build-time resolution join, targets sit in
+  // the same provider namespace as their source row
+  await db.schema
+    .createIndex("idx_media_relations_target")
+    .ifNotExists()
+    .on("media_relations")
+    .columns(["related_type", "related_external_id"])
+    .execute();
+
+  let franchises = db.schema.createTable("media_franchises").ifNotExists();
+
+  franchises = franchises
+    .addColumn("internal_id", "integer", (col) =>
+      col.primaryKey().references("media.internal_id"),
+    )
+    .addColumn("franchise_id", "integer", (col) => col.notNull());
+
+  await franchises.execute();
+
+  await db.schema
+    .createIndex("idx_media_franchises_franchise")
+    .ifNotExists()
+    .on("media_franchises")
+    .column("franchise_id")
+    .execute();
+
   // mal stats moved to a composite key over (mal id, media type): the anime
   // and manga id spaces are separate namespaces sharing one number range.
   // the table is derived, the sidecar jsonl stays the source of truth, so a

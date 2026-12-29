@@ -60,6 +60,13 @@ export interface PlannedEntry {
 
   /** staff and studio rows */
   peopleRows: { person: string; role: string }[];
+
+  /** raw relation rows, targets unresolved until the build's derive pass */
+  relationRows: {
+    related_type: string;
+    related_external_id: string;
+    relation: string;
+  }[];
 }
 
 /**
@@ -236,6 +243,11 @@ export function planEntry(
         role: "studio",
       })),
     ],
+    relationRows: (entry.relations ?? []).map((relation) => ({
+      related_type: relation.type,
+      related_external_id: relation.externalId,
+      relation: relation.relation,
+    })),
   };
 }
 
@@ -274,11 +286,16 @@ export async function writeFeatureRows(
     plan.peopleRows.map((row) => ({ ...row, internal_id: internalId })),
   );
 
+  const relations = planned.flatMap(({ plan, internalId }) =>
+    plan.relationRows.map((row) => ({ ...row, internal_id: internalId })),
+  );
+
   for (const [table, rows] of [
     ["media_ids", claims],
     ["media_genres", genres],
     ["media_tags", tags],
     ["media_people", people],
+    ["media_relations", relations],
   ] as const) {
     for (let start = 0; start < rows.length; start += WRITE_CHUNK) {
       await db
@@ -295,7 +312,7 @@ export async function writeFeatureRows(
  *
  * plans the entry, upserts the media row on (provider, type, external_id) and
  * writes its claims and feature rows. build-db uses the batched path
- * instead, planning a chunk and writing features in four bulk statements
+ * instead, planning a chunk and writing features in five bulk statements
  *
  * statements run inside a savepoint: standalone on an autocommit handle
  * sqlite treats release as commit, so the entry stays atomic; inside a
