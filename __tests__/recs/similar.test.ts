@@ -184,3 +184,41 @@ it("falls back to the sparse order without a source embedding", async () => {
 
   await db.destroy();
 });
+
+it("drops crosswalk twins and cluster siblings under excludeFranchise", async () => {
+  const db = await openDb(join(dir, "franchise-exclude.db"));
+
+  await seedWorks(db);
+
+  // work 2 shares the mal twin claim and sits in the same franchise cluster,
+  // work 3 shares nothing and must survive
+  await db
+    .insertInto("media_ids")
+    .values([
+      { internal_id: 1, provider: "mal", external_id: "50" },
+      { internal_id: 2, provider: "mal", external_id: "50" },
+    ])
+    .execute();
+
+  await db
+    .insertInto("media_franchises")
+    .values([
+      { internal_id: 1, franchise_id: 1 },
+      { internal_id: 2, franchise_id: 1 },
+    ])
+    .execute();
+
+  const results = await similar(db, 1, { weights, excludeFranchise: true });
+
+  expect(results).toHaveLength(1);
+
+  const only = results[0];
+
+  if (only === undefined) {
+    throw new Error("expected one ranked result");
+  }
+
+  expect(only.internalId).toBe(3);
+
+  await db.destroy();
+});

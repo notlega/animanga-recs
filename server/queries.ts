@@ -23,7 +23,7 @@ export { PAGE_SIZE };
 /** facets usable on both the search and the browse surfaces */
 export const CatalogFiltersSchema = z
   .object({
-    type: z.enum(["anime", "manga"]).optional(),
+    type: z.enum(MEDIA_TYPES).optional(),
     format: z.string().min(1).max(30).optional(),
     status: z.string().min(1).max(30).optional(),
     country: z
@@ -570,6 +570,84 @@ export async function mediaDetail(
     refs,
     mal_stats: malStats ?? null,
   };
+}
+
+export interface FranchiseEntry {
+  /** work row id */
+  internal_id: number;
+
+  /** romaji title, english fallback, null when the provider sent neither */
+  title: string | null;
+
+  /** remote cover url */
+  cover_url: string | null;
+
+  /** provider format label */
+  format: string | null;
+
+  /** anime season year, null where unpublished */
+  season_year: number | null;
+
+  /** first release year */
+  start_year: number | null;
+
+  /** true on the row the lineup was requested for */
+  current: boolean;
+}
+
+/**
+ * lists the franchise cluster around one work in release order
+ *
+ * @param db - open catalog database
+ * @param internalId - the source work
+ * @returns the lineup rows, empty when the work sits outside any cluster
+ */
+export async function franchiseLineup(
+  db: Kysely<Database>,
+  internalId: number,
+): Promise<FranchiseEntry[]> {
+  const cluster = await db
+    .selectFrom("media_franchises")
+    .select("franchise_id")
+    .where("internal_id", "=", internalId)
+    .executeTakeFirst();
+
+  if (cluster === undefined) {
+    return [];
+  }
+
+  const rows = await db
+    .selectFrom("media_franchises as f")
+    .innerJoin("media", "media.internal_id", "f.internal_id")
+    .select([
+      "f.internal_id",
+      "media.title_romaji",
+      "media.title_english",
+      "media.cover_url",
+      "media.format",
+      "media.season_year",
+      "media.start_year",
+    ])
+    .where("f.franchise_id", "=", cluster.franchise_id)
+    .orderBy(sql`coalesce(media.season_year, media.start_year) asc nulls last`)
+    .orderBy("f.internal_id", "asc")
+    .execute();
+
+  const entries: FranchiseEntry[] = [];
+
+  for (const row of rows) {
+    entries.push({
+      internal_id: row.internal_id,
+      title: row.title_romaji ?? row.title_english,
+      cover_url: row.cover_url,
+      format: row.format,
+      season_year: row.season_year,
+      start_year: row.start_year,
+      current: row.internal_id === internalId,
+    });
+  }
+
+  return entries;
 }
 
 type LibraryJoinedDB = Database & { l: LibraryTable; m: MediaTable };

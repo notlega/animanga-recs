@@ -55,7 +55,7 @@ export interface RecOptions {
   /** weights from config */
   weights: Weights;
 
-  /** hide entries sharing an id namespace entry with the source work */
+  /** hide entries sharing an id namespace entry or franchise cluster with the source work */
   excludeFranchise?: boolean;
 
   /** include adult-flagged candidates, false by default */
@@ -147,17 +147,20 @@ async function loadEmbedding(
 }
 
 /**
- * collects every row sharing an id namespace entry with the source work
+ * collects every row excluded with the source work
+ *
+ * the crosswalk self-join catches provider twins, the cluster rows catch
+ * franchise siblings that share no id namespace entry
  *
  * @param db - open catalog database
  * @param internalId - the source work
- * @returns franchise member row ids
+ * @returns the excluded row ids, deduped
  */
 async function franchiseIds(
   db: Kysely<Database>,
   internalId: number,
 ): Promise<number[]> {
-  const rows = await db
+  const twins = await db
     .selectFrom("media_ids as a")
     .innerJoin("media_ids as b", (join) =>
       join
@@ -168,7 +171,24 @@ async function franchiseIds(
     .where("a.internal_id", "=", internalId)
     .execute();
 
-  return rows.map((row) => row.internal_id);
+  const siblings = await db
+    .selectFrom("media_franchises as a")
+    .innerJoin("media_franchises as b", "b.franchise_id", "a.franchise_id")
+    .select("b.internal_id")
+    .where("a.internal_id", "=", internalId)
+    .execute();
+
+  const ids = new Set<number>();
+
+  for (const row of twins) {
+    ids.add(row.internal_id);
+  }
+
+  for (const row of siblings) {
+    ids.add(row.internal_id);
+  }
+
+  return [...ids];
 }
 
 /**

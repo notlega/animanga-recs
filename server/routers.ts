@@ -4,7 +4,7 @@ import { z } from "zod";
 
 import { LIBRARY_STATUSES } from "@/db/types";
 import { applyLibraryEdit, resolveReviewEntry } from "@/library/edit";
-import { LIBRARY_SORTS, PAGE_SIZE } from "@/libs/consts";
+import { LIBRARY_SORTS, MEDIA_TYPES, PAGE_SIZE } from "@/libs/consts";
 import { similar } from "@/recs/engine";
 import { forYou as forYouQuery, libraryFingerprint } from "@/recs/foryou";
 import { getRecs, type ServerContext, setRecs } from "@/server/context";
@@ -13,6 +13,7 @@ import {
   browsePage,
   CatalogFiltersSchema,
   CatalogSortSchema,
+  franchiseLineup,
   libraryList,
   mediaDetail,
   pickTitle,
@@ -135,6 +136,7 @@ const media = base
             limit: 20,
             nsfw: input.nsfw,
             filters: input.filters,
+            excludeFranchise: true,
           })
         : []);
 
@@ -142,7 +144,9 @@ const media = base
       setRecs(context.recsCache, recsKey, recs);
     }
 
-    return { detail, similar: recs, weights: context.weights };
+    const franchise = await franchiseLineup(context.db, input.internalId);
+
+    return { detail, franchise, similar: recs, weights: context.weights };
   });
 
 const listLibrary = base
@@ -210,7 +214,7 @@ const scope = base.input(z.object({}).optional()).handler(({ context }) => {
 const forYou = base
   .input(
     z.object({
-      type: z.enum(["anime", "manga"]),
+      type: z.enum(MEDIA_TYPES),
       filters: CatalogFiltersSchema,
       nsfw: z.boolean().default(false),
     }),

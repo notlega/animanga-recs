@@ -7,6 +7,7 @@ import {
 } from "@tanstack/react-router";
 
 import { FiltersPanel } from "@/components/filters-panel";
+import { FranchiseLineup } from "@/components/franchise-lineup";
 import { DetailSkeleton } from "@/components/loading";
 import { RecBreakdown } from "@/components/rec-breakdown";
 import { Badge } from "@/components/ui/badge";
@@ -43,7 +44,7 @@ export default function MediaPage() {
     return <DetailSkeleton />;
   }
 
-  const { detail, similar, weights } = data;
+  const { detail, franchise, similar, weights } = data;
   const media = detail.media;
 
   return (
@@ -209,6 +210,13 @@ export default function MediaPage() {
 
       <section className="space-y-4">
         <h2 className="text-sm font-semibold">similar</h2>
+
+        <FranchiseLineup
+          entries={franchise}
+          onOpen={(internalId) =>
+            navigate({ to: "/media/$id", params: { id: String(internalId) } })
+          }
+        />
 
         <FiltersPanel
           params={search}

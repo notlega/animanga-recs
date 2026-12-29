@@ -7,6 +7,7 @@ import type { Database } from "@/db/types";
 import { applyLibraryEdit, resolveReviewEntry } from "@/library/edit";
 import {
   browsePage,
+  franchiseLineup,
   libraryList,
   mediaDetail,
   reviewQueueList,
@@ -591,5 +592,65 @@ describe("server queries", () => {
     expect(rows).toHaveLength(1);
     expect(rows[0]?.raw_title).toBe("Second Entry");
     expect(rows[0]?.candidates).toEqual([]);
+  });
+
+  it("lists the franchise cluster in release order with the current flag", async () => {
+    const now = new Date().toISOString();
+
+    await db
+      .insertInto("media")
+      .values([
+        {
+          internal_id: 10,
+          provider: "anilist",
+          external_id: "10",
+          type: "anime",
+          title_romaji: "Saga Season 2",
+          season_year: 2021,
+          updated_at: now,
+        },
+        {
+          internal_id: 11,
+          provider: "anilist",
+          external_id: "11",
+          type: "anime",
+          title_romaji: "Saga Movie",
+          season_year: 2022,
+          updated_at: now,
+        },
+        {
+          internal_id: 12,
+          provider: "anilist",
+          external_id: "12",
+          type: "anime",
+          title_romaji: "Saga Season 3",
+          season_year: null,
+          start_year: 2023,
+          updated_at: now,
+        },
+      ])
+      .execute();
+
+    await db
+      .insertInto("media_franchises")
+      .values([
+        { internal_id: 1, franchise_id: 1 },
+        { internal_id: 10, franchise_id: 1 },
+        { internal_id: 11, franchise_id: 1 },
+        { internal_id: 12, franchise_id: 1 },
+      ])
+      .execute();
+
+    const lineup = await franchiseLineup(db, 10);
+
+    expect(lineup.map((entry) => entry.internal_id)).toEqual([10, 11, 12, 1]);
+    expect(lineup[0]?.current).toBe(true);
+    expect(lineup[3]?.current).toBe(false);
+  });
+
+  it("returns an empty lineup outside any cluster", async () => {
+    const lineup = await franchiseLineup(db, 2);
+
+    expect(lineup).toEqual([]);
   });
 });
