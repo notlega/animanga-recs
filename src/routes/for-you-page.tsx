@@ -82,8 +82,8 @@ export default function ForYouPage() {
   const filtered = filterChips(params).length > 0;
 
   return (
-    <section>
-      <div className="mb-4 flex items-center justify-between">
+    <section className="space-y-4">
+      <div className="flex items-center justify-between">
         <h1 className="text-lg font-semibold">for you</h1>
 
         {enabled.length > 1 && (
