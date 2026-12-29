@@ -25,6 +25,7 @@
     "import:mal": "tsx scripts/import-mal.ts",
     "import:mangabaka": "tsx scripts/import-mangabaka.ts",
     "rec": "tsx scripts/rec.ts",
+    "rotate:raws": "tsx scripts/rotate-raws.ts",
     "seed:taxonomy": "tsx scripts/seed-taxonomy.ts",
     "unify": "tsx scripts/unify.ts",
     "start": "pnpm start:server",
