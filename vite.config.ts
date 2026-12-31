@@ -8,6 +8,10 @@ function src(dir: string): string {
   return fileURLToPath(new URL(`./src/${dir}`, import.meta.url));
 }
 
+function root(dir: string): string {
+  return fileURLToPath(new URL(`./${dir}`, import.meta.url));
+}
+
 const rpcProxy = {
   // hono api lives on the second dev process
   "/rpc": "http://localhost:5174",
@@ -18,12 +22,17 @@ export default defineConfig({
   build: { outDir: "dist/web" },
   resolve: {
     alias: {
-      "@components": src("components"),
-      "@db": fileURLToPath(new URL("./db", import.meta.url)),
-      "@lib": src("lib"),
-      "@libs": fileURLToPath(new URL("./libs", import.meta.url)),
-      "@routes": src("routes"),
-      "@styles": src("styles"),
+      "@/components": src("components"),
+      "@/lib": src("lib"),
+      "@/routes": src("routes"),
+      "@/styles": src("styles"),
+      "@/crawl": root("crawl"),
+      "@/db": root("db"),
+      "@/library": root("library"),
+      "@/libs": root("libs"),
+      "@/recs": root("recs"),
+      "@/scripts": root("scripts"),
+      "@/server": root("server"),
     },
   },
   server: {
