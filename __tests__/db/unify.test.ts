@@ -476,4 +476,65 @@ describe("unify", () => {
       { internal_id: anilistId, franchise_id: mangabakaId },
     ]);
   });
+
+  it("re-homes crawled relations to the canonical row on prune", async () => {
+    const mangabakaId = (
+      await db
+        .selectFrom("media")
+        .select("internal_id")
+        .where("provider", "=", "mangabaka")
+        .executeTakeFirstOrThrow()
+    ).internal_id;
+
+    const anilistId = (
+      await db
+        .selectFrom("media")
+        .select("internal_id")
+        .where("provider", "=", "anilist")
+        .executeTakeFirstOrThrow()
+    ).internal_id;
+
+    await db
+      .insertInto("media_relations")
+      .values([
+        {
+          internal_id: mangabakaId,
+          related_type: "anime",
+          related_external_id: "31240",
+          relation: "sequel",
+        },
+        {
+          internal_id: anilistId,
+          related_type: "anime",
+          related_external_id: "38414",
+          relation: "prequel",
+        },
+      ])
+      .execute();
+
+    await unify(db, { apply: true, prune: true });
+
+    const relations = await db
+      .selectFrom("media_relations")
+      .selectAll()
+      .orderBy("relation")
+      .execute();
+
+    // the member's sequel edge lands on the canonical row next to its own
+    // prequel edge, the member row is gone
+    expect(relations).toEqual([
+      {
+        internal_id: anilistId,
+        related_type: "anime",
+        related_external_id: "38414",
+        relation: "prequel",
+      },
+      {
+        internal_id: anilistId,
+        related_type: "anime",
+        related_external_id: "31240",
+        relation: "sequel",
+      },
+    ]);
+  });
 });

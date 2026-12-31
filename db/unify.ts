@@ -464,7 +464,9 @@ async function mergeFeatures(trx: Transaction<Database>): Promise<void> {
  * prunes every staged member row
  *
  * claims re-home to the canonical row before the member claims delete, so
- * the crosswalk never loses a provider link. select distinct folds claims
+ * the crosswalk never loses a provider link. crawled relations and franchise
+ * membership re-home the same way, both tables reference media rows the
+ * prune would otherwise strand. select distinct folds claims
  * shared by several members into one row, the unique claim index absorbs
  * the rest against claims the canonical row already holds
  *
@@ -491,6 +493,19 @@ async function pruneMembers(trx: Transaction<Database>): Promise<void> {
   `.execute(trx);
 
   await sql`delete from media_franchises where internal_id in (select member from unify_members)`.execute(
+    trx,
+  );
+
+  // crawled relations re-home too, the internal_id foreign key turns the
+  // member delete into a constraint failure otherwise
+  await sql`
+    insert or ignore into media_relations (internal_id, related_type, related_external_id, relation)
+    select distinct m.canonical, r.related_type, r.related_external_id, r.relation
+    from media_relations r
+    join unify_members m on m.member = r.internal_id
+  `.execute(trx);
+
+  await sql`delete from media_relations where internal_id in (select member from unify_members)`.execute(
     trx,
   );
 
