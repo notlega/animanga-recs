@@ -208,15 +208,17 @@ export default function MediaPage() {
         </section>
       </div>
 
-      <section className="space-y-4">
-        <h2 className="text-sm font-semibold">similar</h2>
-
+      <section>
         <FranchiseLineup
           entries={franchise}
           onOpen={(internalId) =>
             navigate({ to: "/media/$id", params: { id: String(internalId) } })
           }
         />
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-sm font-semibold">similar</h2>
 
         <FiltersPanel
           params={search}
